@@ -9,6 +9,8 @@ const selectedContact = document.querySelector('#selected-contact');
 const selectedAvatar = document.querySelector('#selected-avatar');
 const resultsList = document.querySelector('#results-list');
 const emptyState = document.querySelector('#empty-state');
+const emptyTitle = emptyState.querySelector('h3');
+const emptyDescription = emptyState.querySelector('p');
 const sortLabel = document.querySelector('#sort-label');
 const directoryActions = document.querySelector('#directory-actions');
 const directoryStatus = document.querySelector('#directory-status');
@@ -30,6 +32,10 @@ let members = [];
 let selectedId = null;
 let selectionVersion = 0;
 let canManage = false;
+
+function hasCoordinates(member) {
+  return Number.isFinite(member.lat) && Number.isFinite(member.lon);
+}
 
 function initials(name) {
   return name.split(/\s+/).map((part) => part[0]).slice(0, 2).join('').toUpperCase();
@@ -183,6 +189,10 @@ function clearSelection() {
   selectedContact.replaceChildren();
   selectedContact.hidden = true;
   resultsList.replaceChildren();
+  sortLabel.classList.remove('is-loading');
+  sortLabel.lastChild.textContent = ' Closest drive first';
+  emptyTitle.textContent = 'Your nearby community will appear here';
+  emptyDescription.textContent = 'Select a person to find the nearest community members by driving distance.';
   emptyState.hidden = false;
 }
 
@@ -211,19 +221,29 @@ async function selectMember(id) {
   const version = ++selectionVersion;
   selectedId = id;
   const selected = members.find((member) => member.id === id);
-  const candidates = members
-    .filter((member) => member.id !== id)
+  const candidates = hasCoordinates(selected) ? members
+    .filter((member) => member.id !== id && hasCoordinates(member))
     .map((member) => ({ ...member, distance: distanceMiles(selected, member) }))
     .sort((a, b) => a.distance - b.distance)
-    .slice(0, RESULT_LIMIT);
+    .slice(0, RESULT_LIMIT) : [];
 
   selectedName.textContent = selected.name;
   selectedAddress.textContent = selected.address;
   selectedAvatar.textContent = initials(selected.name);
   showContactDetails(selected);
-  emptyState.hidden = true;
+  emptyState.hidden = candidates.length > 0;
   resultsList.replaceChildren(...candidates.map(resultRow));
   renderDirectory(search.value);
+
+  if (!candidates.length) {
+    sortLabel.classList.remove('is-loading');
+    sortLabel.lastChild.textContent = ' Distances unavailable';
+    emptyTitle.textContent = 'Nearby distances are unavailable';
+    emptyDescription.textContent = hasCoordinates(selected)
+      ? 'No other directory members have a mapped address.'
+      : 'This address does not have map coordinates yet.';
+    return;
+  }
 
   sortLabel.classList.add('is-loading');
   sortLabel.lastChild.textContent = ' Calculating drive times…';
