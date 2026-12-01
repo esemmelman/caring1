@@ -263,7 +263,10 @@ async function selectMember(id) {
             durationMinutes: route?.durationMinutes ?? null,
           };
         })
-        .sort((a, b) => (a.durationMinutes ?? Infinity) - (b.durationMinutes ?? Infinity));
+        .sort((a, b) =>
+          (a.durationMinutes ?? Infinity) - (b.durationMinutes ?? Infinity)
+          || a.distance - b.distance
+        );
       resultsList.replaceChildren(...ranked.map(resultRow));
       sortLabel.lastChild.textContent = ' Closest drive first';
     } else {
