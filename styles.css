@@ -151,7 +151,7 @@ button, input { font: inherit; }
 .directory-actions .danger-button { color: #a33f35; }
 .directory-status { min-height: 18px; margin: -8px 0 7px; color: var(--muted); font-size: 12px; }
 
-.panel-heading, .results-heading {
+.panel-heading {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -199,7 +199,7 @@ h1 { margin-bottom: 0; font-size: 25px; letter-spacing: -.035em; }
   box-shadow: 0 0 0 3px rgb(45 116 95 / 10%);
 }
 
-.search-box svg, .sort-label svg {
+.search-box svg {
   width: 18px;
   fill: none;
   stroke: currentColor;
@@ -296,19 +296,7 @@ h1 { margin-bottom: 0; font-size: 25px; letter-spacing: -.035em; }
 .selected-pin { color: var(--coral); }
 .selected-pin svg { width: 42px; fill: none; stroke: currentColor; stroke-width: 1.5; }
 
-.results-heading { margin: 40px 0 18px; }
-.results-heading h2 { margin-bottom: 0; font-size: 22px; letter-spacing: -.03em; }
-
-.sort-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 650;
-}
-
-.sort-label.is-loading svg { animation: pulse 1s ease-in-out infinite; }
+.results-heading { margin: 24px 0; text-align: center; font-size: 22px; letter-spacing: -.03em; }
 
 .results-list { margin: 0; padding: 0; display: grid; gap: 10px; list-style: none; }
 
@@ -428,10 +416,6 @@ h1 { margin-bottom: 0; font-size: 25px; letter-spacing: -.035em; }
 @keyframes rise {
   from { opacity: 0; transform: translateY(7px); }
   to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes pulse {
-  50% { opacity: .35; transform: translateY(2px); }
 }
 
 @media (max-width: 760px) {

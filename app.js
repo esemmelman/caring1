@@ -12,7 +12,6 @@ const resultsList = document.querySelector('#results-list');
 const emptyState = document.querySelector('#empty-state');
 const emptyTitle = emptyState.querySelector('h3');
 const emptyDescription = emptyState.querySelector('p');
-const sortLabel = document.querySelector('#sort-label');
 const directoryActions = document.querySelector('#directory-actions');
 const directoryStatus = document.querySelector('#directory-status');
 const addMemberButton = document.querySelector('#add-member-button');
@@ -192,8 +191,7 @@ function clearSelection() {
   selectedContact.replaceChildren();
   selectedContact.hidden = true;
   resultsList.replaceChildren();
-  sortLabel.classList.remove('is-loading');
-  sortLabel.lastChild.textContent = ' Closest drive first';
+  resultsList.removeAttribute('aria-busy');
   emptyTitle.textContent = 'Your nearby community will appear here';
   emptyDescription.textContent = 'Select a person to find the nearest community members by driving distance.';
   emptyState.hidden = false;
@@ -244,8 +242,7 @@ async function selectMember(id) {
   }
 
   if (!candidates.length) {
-    sortLabel.classList.remove('is-loading');
-    sortLabel.lastChild.textContent = ' Distances unavailable';
+    resultsList.removeAttribute('aria-busy');
     emptyTitle.textContent = 'Nearby distances are unavailable';
     emptyDescription.textContent = hasCoordinates(selected)
       ? 'No other directory members have a mapped address.'
@@ -253,8 +250,7 @@ async function selectMember(id) {
     return;
   }
 
-  sortLabel.classList.add('is-loading');
-  sortLabel.lastChild.textContent = ' Calculating drive times…';
+  resultsList.setAttribute('aria-busy', 'true');
 
   try {
     const routes = await fetchDrivingRoutes(selected, candidates);
@@ -276,17 +272,13 @@ async function selectMember(id) {
           || a.distance - b.distance
         );
       resultsList.replaceChildren(...ranked.map(resultRow));
-      sortLabel.lastChild.textContent = ' Closest drive first';
-    } else {
-      sortLabel.lastChild.textContent = ' Closest direct distance';
     }
   } catch (error) {
     if (version === selectionVersion) {
       console.warn(error.message);
-      sortLabel.lastChild.textContent = ' Direct-distance fallback';
     }
   } finally {
-    if (version === selectionVersion) sortLabel.classList.remove('is-loading');
+    if (version === selectionVersion) resultsList.removeAttribute('aria-busy');
   }
 }
 
