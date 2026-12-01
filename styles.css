@@ -272,9 +272,6 @@ h1 { margin-bottom: 0; font-size: 25px; letter-spacing: -.035em; }
   border-radius: 22px;
   background: linear-gradient(135deg, #fff 5%, #edf6f1 100%);
   box-shadow: var(--shadow);
-  position: sticky;
-  top: 18px;
-  z-index: 5;
 }
 
 .selected-avatar {
