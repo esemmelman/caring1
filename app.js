@@ -3,7 +3,7 @@ const RESULT_LIMIT = 24;
 const list = document.querySelector('#member-list');
 const count = document.querySelector('#member-count');
 const search = document.querySelector('#member-search');
-const selectedCard = document.querySelector('#selected-card');
+const resultsPanel = document.querySelector('.results-panel');
 const selectedName = document.querySelector('#selected-name');
 const selectedAddress = document.querySelector('#selected-address');
 const selectedContact = document.querySelector('#selected-contact');
@@ -238,7 +238,7 @@ async function selectMember(id) {
   resultsList.replaceChildren(...candidates.map(resultRow));
   renderDirectory(search.value);
   if (window.matchMedia('(max-width: 760px)').matches) {
-    selectedCard.scrollIntoView({ block: 'start' });
+    resultsPanel.scrollIntoView({ block: 'start' });
   } else {
     window.scrollTo({ top: 0 });
   }
