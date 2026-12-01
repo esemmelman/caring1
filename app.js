@@ -123,9 +123,6 @@ function distanceMiles(a, b) {
 function resultRow(member, index) {
   const item = document.createElement('li');
   item.className = 'result-row';
-  item.role = 'button';
-  item.tabIndex = 0;
-  item.setAttribute('aria-label', `Show contact details for ${member.name}`);
   item.style.animationDelay = `${Math.min(index * 35, 250)}ms`;
 
   const rank = document.createElement('span');
@@ -134,10 +131,13 @@ function resultRow(member, index) {
 
   const copy = document.createElement('span');
   copy.className = 'result-copy';
-  const name = document.createElement('strong');
+  const name = document.createElement('button');
+  name.type = 'button';
+  name.className = 'result-name';
   name.textContent = member.name;
   const address = document.createElement('span');
   address.textContent = member.address;
+  for (const link of contactLinks(member)) address.append(' · ', link);
   copy.append(name, address);
 
   const distance = document.createElement('span');
@@ -148,25 +148,21 @@ function resultRow(member, index) {
   distance.append(detail);
 
   item.append(rank, avatar(member.name, member.id), copy, distance);
-  item.addEventListener('click', () => selectMember(member.id));
-  item.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      selectMember(member.id);
-    }
+  item.addEventListener('click', (event) => {
+    if (!event.target.closest('a')) selectMember(member.id);
   });
   return item;
 }
 
-function showContactDetails(member) {
-  selectedContact.replaceChildren();
+function contactLinks(member) {
+  const links = [];
 
   if (member.phone) {
     const phone = document.createElement('a');
     phone.href = `tel:${member.phone.replace(/[^\d+]/g, '')}`;
     phone.textContent = member.phone;
     phone.setAttribute('aria-label', `Call ${member.name} at ${member.phone}`);
-    selectedContact.append(phone);
+    links.push(phone);
   }
 
   if (member.email) {
@@ -174,10 +170,16 @@ function showContactDetails(member) {
     email.href = `mailto:${member.email}`;
     email.textContent = member.email;
     email.setAttribute('aria-label', `Email ${member.name} at ${member.email}`);
-    selectedContact.append(email);
+    links.push(email);
   }
 
-  selectedContact.hidden = !selectedContact.childElementCount;
+  return links;
+}
+
+function showContactDetails(member) {
+  const links = contactLinks(member);
+  selectedContact.replaceChildren(...links);
+  selectedContact.hidden = !links.length;
 }
 
 function clearSelection() {

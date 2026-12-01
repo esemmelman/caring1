@@ -328,11 +328,23 @@ h1 { margin-bottom: 0; font-size: 25px; letter-spacing: -.035em; }
 }
 
 .result-row:hover { border-color: #bdd8cc; box-shadow: 0 7px 22px rgb(30 62 54 / 9%); }
-.result-row:focus-visible { outline: 3px solid rgb(45 116 95 / 20%); outline-offset: 2px; }
 
 .rank { color: #9aaba5; font-size: 12px; font-weight: 800; text-align: center; }
-.result-copy strong { display: block; margin-bottom: 4px; font-size: 14px; }
-.result-copy span { color: var(--muted); font-size: 14px; }
+.result-name {
+  display: block;
+  margin-bottom: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.result-copy span { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.result-copy a { color: var(--green-dark); }
 .distance { color: var(--green-dark); font-size: 17px; font-weight: 780; white-space: nowrap; }
 .distance small { color: var(--muted); font-size: 13px; font-weight: 600; }
 
